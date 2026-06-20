@@ -1,0 +1,92 @@
+.lb-menu-sub {
+  margin-top: 14px;
+  color: rgba(248,246,241,0.85);
+  font-family: var(--lb-font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+}
+.lb-menu { background: var(--lb-cream); }
+.lb-menu-actions {
+  display: flex; justify-content: flex-end; margin-bottom: 36px;
+}
+
+.lb-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+.lb-menu-cat {
+  background: var(--lb-white);
+  border: 1px solid var(--lb-border);
+  border-radius: var(--lb-radius-lg);
+  overflow: hidden;
+  transition: box-shadow 0.3s var(--lb-ease);
+}
+.lb-menu-cat.is-open { box-shadow: var(--lb-shadow-sm); }
+.lb-menu-cat-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background: transparent;
+  text-align: left;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--lb-ease);
+}
+.lb-menu-cat.is-open .lb-menu-cat-head { border-bottom-color: var(--lb-border); }
+.lb-menu-cat-head h3 { margin: 0; color: var(--lb-primary); }
+.lb-menu-toggle {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--lb-gold);
+  color: var(--lb-primary-dark);
+  display: grid; place-items: center;
+  font-family: var(--lb-font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+  font-weight: 600;
+}
+.lb-menu-cat-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s var(--lb-ease), padding 0.3s var(--lb-ease);
+}
+.lb-menu-cat.is-open .lb-menu-cat-body {
+  max-height: 2000px;
+  padding: 20px 28px 28px;
+}
+.lb-menu-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(35,61,0,0.1);
+}
+.lb-menu-item:last-child { border-bottom: none; }
+.lb-menu-item-info h4 {
+  font-family: var(--lb-font-display);
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  color: var(--lb-primary);
+  font-weight: 500;
+}
+.lb-menu-item-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--lb-ink-soft);
+}
+.lb-menu-dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(35,61,0,0.3);
+  transform: translateY(-4px);
+}
+.lb-menu-price {
+  font-family: var(--lb-font-display);
+  font-size: 1.05rem;
+  color: var(--lb-gold-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}

@@ -1,0 +1,144 @@
+/* ===========================================================
+   Global reset & typography — Le Bangalore
+   =========================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--lb-cream);
+  color: var(--lb-ink);
+  font-family: var(--lb-font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s var(--lb-ease);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--lb-font-display);
+  font-weight: 600;
+  color: var(--lb-primary);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+
+p { margin: 0 0 1em; }
+
+.lb-container {
+  width: 100%;
+  max-width: var(--lb-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Boutons réutilisables */
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 28px;
+  font-family: var(--lb-font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--lb-radius);
+  transition: all 0.3s var(--lb-ease);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lb-btn-primary {
+  background: var(--lb-gold);
+  color: var(--lb-primary-dark);
+  box-shadow: 0 8px 22px -8px rgba(212, 160, 23, 0.6);
+}
+.lb-btn-primary:hover {
+  background: var(--lb-gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -10px rgba(212, 160, 23, 0.7);
+}
+
+.lb-btn-ghost {
+  background: transparent;
+  color: var(--lb-cream);
+  border: 1.5px solid rgba(248, 246, 241, 0.5);
+}
+.lb-btn-ghost:hover {
+  border-color: var(--lb-cream);
+  background: rgba(248, 246, 241, 0.08);
+}
+
+.lb-btn-dark {
+  background: var(--lb-primary);
+  color: var(--lb-cream);
+}
+.lb-btn-dark:hover {
+  background: var(--lb-primary-light);
+  transform: translateY(-2px);
+}
+
+/* Sections */
+.lb-section {
+  padding: clamp(70px, 10vw, 120px) 0;
+}
+
+.lb-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lb-gold);
+  margin-bottom: 18px;
+}
+
+.lb-divider {
+  width: 60px;
+  height: 2px;
+  background: var(--lb-gold);
+  margin: 22px 0;
+}
+
+/* Animations */
+@keyframes lb-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.lb-fade { animation: lb-fade-up 0.9s var(--lb-ease) both; }
+
+@keyframes lb-zoom-bg {
+  from { transform: scale(1.08); }
+  to   { transform: scale(1); }
+}

@@ -1,0 +1,54 @@
+.lb-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 56px;
+  align-items: start;
+}
+.lb-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.lb-contact-block p {
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+  color: var(--lb-ink-soft);
+  line-height: 1.7;
+}
+.lb-contact-block a:hover { color: var(--lb-gold-dark); }
+.lb-socials {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  margin-top: 8px;
+}
+.lb-socials a {
+  padding: 8px 18px;
+  border: 1px solid var(--lb-border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lb-primary);
+  transition: all 0.3s var(--lb-ease);
+}
+.lb-socials a:hover { background: var(--lb-primary); color: var(--lb-cream); }
+
+.lb-contact-actions { display: flex; gap: 12px; margin-top: 6px; }
+
+.lb-contact-map {
+  border-radius: var(--lb-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--lb-shadow-md);
+  min-height: 540px;
+  background: var(--lb-cream-dark);
+}
+.lb-contact-map iframe {
+  width: 100%; height: 100%; min-height: 540px;
+  border: none;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .lb-contact-grid { grid-template-columns: 1fr; }
+  .lb-contact-map { min-height: 360px; }
+  .lb-contact-map iframe { min-height: 360px; }
+}

@@ -1,0 +1,85 @@
+.lb-gal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 50px;
+}
+.lb-gal-filter {
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--lb-border);
+  background: transparent;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lb-primary);
+  transition: all 0.3s var(--lb-ease);
+}
+.lb-gal-filter:hover { border-color: var(--lb-gold); color: var(--lb-gold-dark); }
+.lb-gal-filter.is-active {
+  background: var(--lb-primary);
+  color: var(--lb-cream);
+  border-color: var(--lb-primary);
+}
+
+.lb-gal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 14px;
+}
+.lb-gal-item {
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--lb-radius);
+  cursor: pointer;
+  transition: transform 0.4s var(--lb-ease), box-shadow 0.4s var(--lb-ease);
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+.lb-gal-item::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(24,42,0,0.4));
+  opacity: 0;
+  transition: opacity 0.3s var(--lb-ease);
+}
+.lb-gal-item:hover { transform: scale(1.02); box-shadow: var(--lb-shadow-md); }
+.lb-gal-item:hover::after { opacity: 1; }
+.lb-gal-item.tall { grid-row: span 2; }
+.lb-gal-item.wide { grid-column: span 2; }
+
+@media (max-width: 900px) { .lb-gal-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) {
+  .lb-gal-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+  .lb-gal-item.wide, .lb-gal-item.tall { grid-column: auto; grid-row: auto; }
+}
+
+/* Lightbox */
+.lb-lightbox {
+  position: fixed; inset: 0;
+  background: rgba(10, 18, 0, 0.92);
+  z-index: 200;
+  display: grid; place-items: center;
+  padding: 24px;
+  animation: lb-fade-up 0.3s var(--lb-ease);
+  cursor: zoom-out;
+}
+.lb-lightbox img {
+  max-width: 90vw; max-height: 88vh;
+  border-radius: var(--lb-radius);
+  box-shadow: var(--lb-shadow-lg);
+}
+.lb-lightbox-close {
+  position: absolute;
+  top: 20px; right: 28px;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  background: var(--lb-gold);
+  color: var(--lb-primary-dark);
+  font-size: 2rem;
+  line-height: 1;
+  display: grid; place-items: center;
+}

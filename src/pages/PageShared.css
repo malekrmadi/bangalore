@@ -1,0 +1,27 @@
+/* Shared page styles */
+.lb-page-hero {
+  position: relative;
+  min-height: 56vh;
+  display: flex;
+  align-items: flex-end;
+  background-size: cover;
+  background-position: center;
+  color: var(--lb-cream);
+  padding: 140px 0 80px;
+}
+.lb-page-hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(24,42,0,0.55), rgba(24,42,0,0.85));
+}
+.lb-page-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+.lb-page-hero h1 {
+  color: var(--lb-cream);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  margin: 12px 0 0;
+}
+
+.lb-section-alt { background: var(--lb-cream-dark); }
